@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183b35">
+  <title>Karma's Kitchen POS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Karma's Kitchen POS home"><span class="brand-mark">K</span><span><strong>Karma's Kitchen</strong><small>POINT OF SALE</small></span></a>
+    <div class="top-actions"><span class="status-dot"></span><span>Register open</span><time id="clock"></time></div>
+  </header>
+
+  <main class="layout">
+    <section class="catalog" aria-label="Menu">
+      <div class="page-heading">
+        <div><p class="eyebrow">YOUR RESTAURANT, AT A GLANCE</p><h1>Menu</h1><p class="muted">Choose items to add them to the order.</p></div>
+        <div class="menu-actions"><button class="button button-light" id="import-button">↑ <span>Import CSV</span></button><button class="button button-primary" id="add-item-button">＋ <span>Add item</span></button><input id="csv-file" type="file" accept=".csv,text/csv" hidden></div>
+      </div>
+
+      <div class="menu-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search menu items…" autocomplete="off"></label><button class="button button-light category-add" id="add-category-button">＋ Add category</button></div>
+      <nav class="category-list" id="categories" aria-label="Menu categories"></nav>
+      <div class="menu-grid" id="menu-grid"></div>
+      <div class="empty-state" id="menu-empty" hidden><span>☕</span><h2>No menu items found</h2><p>Try a different search or add your first item.</p></div>
+    </section>
+
+    <aside class="order-panel" aria-label="Current order">
+      <div class="order-heading"><div><p class="eyebrow">CURRENT SALE</p><h2>New order</h2></div><button class="icon-button" id="clear-cart" title="Clear order" aria-label="Clear order">⌫</button></div>
+      <div class="order-meta"><span class="order-number" id="order-number">Order #0001</span><span id="item-count">0 items</span></div>
+      <div class="cart-list" id="cart-list"></div>
+      <div class="cart-empty" id="cart-empty"><span>🧾</span><p>Your order is empty</p><small>Tap a menu item to get started.</small></div>
+      <div class="order-bottom">
+        <label class="setting-row"><span>Currency code</span><input id="currency" value="INR" maxlength="3" aria-label="Currency code"></label>
+        <label class="setting-row"><span>Tax (%)</span><input id="tax-rate" type="number" min="0" max="100" step="0.01" value="0" aria-label="Tax percentage"></label>
+        <div class="totals"><div><span>Subtotal</span><strong id="subtotal">₹0.00</strong></div><div><span>Tax</span><strong id="tax-total">₹0.00</strong></div><div class="grand-total"><span>Total</span><strong id="total">₹0.00</strong></div></div>
+        <button class="button button-checkout" id="print-bill" disabled>Print bill <span>↗</span></button>
+        <p class="printer-hint">For thermal printers, select your 58 mm or 80 mm receipt printer in the print dialog.</p>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="item-dialog" class="form-dialog">
+    <form id="item-form" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">MENU MANAGEMENT</p><h2 id="item-dialog-title">Add menu item</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="item-id">
+      <label>Item name<input id="item-name" required maxlength="60" placeholder="e.g. Paneer tikka"></label>
+      <label>Category<select id="item-category" required></select></label>
+      <label>Price<input id="item-price" required type="number" min="0" step="0.01" placeholder="0.00"></label>
+      <div class="dialog-actions"><button type="button" class="button button-light" id="delete-item" hidden>Delete item</button><button type="submit" class="button button-primary">Save item</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="category-dialog" class="form-dialog">
+    <form id="category-form" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">MENU MANAGEMENT</p><h2>Add category</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div>
+      <label>Category name<input id="category-name" required maxlength="40" placeholder="e.g. Desserts"></label>
+      <div class="dialog-actions"><button type="submit" class="button button-primary">Add category</button></div>
+    </form>
+  </dialog>
+
+  <section id="receipt" aria-hidden="true"></section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
